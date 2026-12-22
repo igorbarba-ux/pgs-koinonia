@@ -1,7 +1,7 @@
 <title>Episkopos · PGs Koinonia</title>
 <link rel="manifest" href="manifest-episkopos.json">
 <meta name="theme-color" content="#AD1E2E">
-<meta name="build" content="20261222143953">
+<meta name="build" content="20261222145806">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Episkopos">
@@ -591,6 +591,44 @@
   .lp-item .tl-badge{align-self:flex-start; margin-top:3px;}
   .cel .ev.dest{font-weight:700; box-shadow:0 0 0 1px var(--c) inset;}
 
+  /* ---- Registrar presença ---- */
+  .pr-card{background:var(--surface); border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow); padding:16px; margin-top:14px; display:flex; flex-direction:column; gap:12px; max-width:520px;}
+  .pr-lab{font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint);}
+  .pr-pg{display:flex; align-items:center; justify-content:space-between; gap:12px;}
+  .pr-pg b{display:block; font-family:"Spectral",Georgia,serif; font-size:20px; line-height:1.2;}
+  .pr-pg span{font-size:13px; color:var(--ink-muted);}
+  .pr-link{all:unset; cursor:pointer; color:var(--accent-ink); font-weight:600; text-decoration:underline; padding:10px 4px; white-space:nowrap;}
+  .pr-quando{display:flex; align-items:center; gap:8px;}
+  .pr-dia{flex:1; text-align:center; font-family:"Spectral",Georgia,serif; font-size:19px; font-weight:600; line-height:1.2;}
+  .pr-dia small{display:block; font-family:"Public Sans",sans-serif; font-size:12.5px; font-weight:500; color:var(--ink-muted);}
+  .pr-nav{all:unset; cursor:pointer; box-sizing:border-box; width:46px; height:46px; border-radius:50%; border:1px solid var(--border); background:var(--surface-2); display:flex; align-items:center; justify-content:center; font-size:22px;}
+  .pr-nav[disabled]{opacity:.3; cursor:default;}
+  .pr-ja{background:var(--good-soft); color:var(--good); border-radius:8px; padding:8px 12px; font-size:13px; font-weight:600;}
+  .pr-cont{display:flex; flex-direction:column; gap:8px;}
+  .pr-cont.off{opacity:.35; pointer-events:none;}
+  .pr-q{font-weight:600; font-size:14.5px;}
+  .pr-q small{display:block; font-weight:400; font-size:12.5px; color:var(--ink-muted); margin-top:1px;}
+  .pr-step{display:flex; align-items:center; gap:8px;}
+  .pr-s{all:unset; cursor:pointer; box-sizing:border-box; flex:none; width:56px; height:52px; border-radius:12px; border:2px solid var(--accent); color:var(--accent-ink); display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:600;}
+  .pr-s:active{background:var(--accent-soft);}
+  .pr-n{flex:1; min-width:0; height:52px; text-align:center; border:2px solid var(--border); border-radius:12px; background:var(--bg); color:var(--ink); font-size:26px; font-weight:700; font-family:"IBM Plex Mono",monospace; -moz-appearance:textfield;}
+  .pr-n::-webkit-outer-spin-button,.pr-n::-webkit-inner-spin-button{-webkit-appearance:none; margin:0;}
+  .pr-cont.grande .pr-s, .pr-cont.grande .pr-n{height:62px; font-size:32px;}
+  .pr-skip{all:unset; cursor:pointer; box-sizing:border-box; display:flex; align-items:center; gap:12px; width:100%; padding:13px; border:2px solid var(--border); border-radius:12px; font-weight:600; min-height:50px;}
+  .pr-skip .pr-box{width:24px; height:24px; flex:none; border:2px solid var(--ink-muted); border-radius:6px; display:flex; align-items:center; justify-content:center; color:transparent; font-size:15px;}
+  .pr-skip[aria-checked="true"]{border-color:var(--accent); background:var(--accent-soft);}
+  .pr-skip[aria-checked="true"] .pr-box{background:var(--accent); border-color:var(--accent); color:#fff;}
+  .pr-err{margin:0; color:var(--bad); font-weight:600; font-size:13.5px;}
+  .pr-btn{all:unset; cursor:pointer; box-sizing:border-box; width:100%; min-height:56px; display:flex; align-items:center; justify-content:center; border-radius:12px; background:var(--accent); color:#fff; font-size:17px; font-weight:700;}
+  .pr-btn[disabled]{opacity:.4; cursor:default;}
+  .pr-btn.ghost{background:var(--surface); color:var(--accent-ink); border:2px solid var(--accent);}
+  .pr-ok{align-items:center; text-align:center; background:var(--good-soft); border-color:var(--good);}
+  .pr-ok h3{font-size:23px; color:var(--good);}
+  .pr-ok p{margin:0;}
+  .pr-tick{width:60px; height:60px; border-radius:50%; background:var(--good); color:var(--bg); display:flex; align-items:center; justify-content:center; font-size:34px; font-weight:700;}
+  .pr-teste{background:var(--bad-soft); color:var(--bad); border:1px solid var(--bad); border-radius:8px; padding:8px 12px; font-size:13.5px; font-weight:600; margin-top:14px; max-width:520px;}
+  .pr-link:focus-visible,.pr-s:focus-visible,.pr-nav:focus-visible,.pr-skip:focus-visible,.pr-btn:focus-visible,.pr-n:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+
   @media (max-width: 860px){
     .sidebar{flex-wrap:wrap; overflow:visible; padding:10px 14px; gap:8px 12px; position:sticky;}
     .brand .mark{width:38px; height:38px;}
@@ -858,7 +896,6 @@ const PROX_DEST = DESTAQUES.find(e=>e.dt>=HOJE) || null;
 /* ── Meu PG (fica só neste aparelho; sem login, nada vai para servidor) ── */
 const NOME_DIA = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
 const MEUPG_KEY = "episkopos.meuPg";
-const PRESENCA_URL = "https://igorbarba-ux.github.io/pgs-koinonia/presenca/";
 let meuPgMem = "";
 function pgKey(p){ return p.cp+"|"+p.n; }
 function indiceMeuPg(){
@@ -980,6 +1017,7 @@ ATIVOS.forEach(p=>{ const k = p.d || ""; dayAgg[k] = (dayAgg[k]||0)+1; });
 const NAV = [
   {grupo:"Panorama"},
   {id:"geral", label:"Visão Geral", icon:"overview"},
+  {id:"presenca", label:"Registrar Presença", icon:"check"},
   {id:"semana", label:"Agenda da Semana", icon:"week", pill:ATIVOS.length-(dayAgg[""]||0)},
   {grupo:"Grupos"},
   {id:"ativos", label:"PGs Ativos", icon:"check", pill:ATIVOS.length},
@@ -1002,11 +1040,12 @@ function renderNav(active){
 }
 const TABS = [
   {id:"geral", label:"Início", icon:"overview"},
+  {id:"presenca", label:"Presença", icon:"check"},
   {id:"semana", label:"Semana", icon:"week"},
-  {id:"calendario", label:"Calendário", icon:"cal"},
-  {id:"manual", label:"Manual", icon:"book"}
+  {id:"calendario", label:"Calendário", icon:"cal"}
 ];
 const MAIS = [
+  {id:"manual", label:"Manual dos PGs", icon:"book"},
   {id:"ativos", label:"PGs Ativos", icon:"check"},
   {id:"nao-ativos", label:"PGs Não Ativos", icon:"x"},
   {id:"campus", label:"Por Campus", icon:"map"},
@@ -1037,6 +1076,7 @@ function abrirDrawer(){
   document.getElementById("drawerClose").focus();
 }
 function showSection(id){
+  if(id==="presenca") renderPresenca();
   renderNav(id);
   renderTabbar(id);
   window.scrollTo({top:0, behavior: REDUCED_MOTION?"auto":"smooth"});
@@ -1166,31 +1206,40 @@ function renderMeuPg(){
       ${prox && isAtivo(p) ? `<div class="mp-next"><span>Próximo encontro</span><b>${esc(prox)}</b></div>` : ""}
       <div class="mp-acoes">
         <button type="button" class="btn-g" id="mpDetalhes">Ver detalhes</button>
-        ${PRESENCA_URL ? `<a class="btn-g ghost" href="${esc(PRESENCA_URL)}" target="_blank" rel="noopener">Registrar presença ↗</a>` : ""}
+        ${isAtivo(p) ? `<button type="button" class="btn-g" id="mpPresenca">Registrar presença</button>` : ""}
         <button type="button" class="btn-g ghost" id="mpTrocar">Trocar</button>
       </div>
     </div>`;
     document.getElementById("mpDetalhes").onclick = ()=>openPG(i);
+    document.getElementById("mpPresenca")?.addEventListener("click", ()=>showSection("presenca"));
     document.getElementById("mpTrocar").onclick = ()=>{ gravarMeuPg(-1); renderMeuPg(); };
     return;
   }
-  const campi = [...new Set(ATIVOS.map(p=>p.cp))].sort((a,b)=>a.localeCompare(b,"pt"));
   box.innerHTML = `<div class="meupg vazio">
     <div class="mp-lab">Meu PG</div>
     <div class="mp-name">Escolha o seu PG</div>
-    <div class="mp-meta">Fica salvo só neste aparelho. Aí o horário e o próximo encontro aparecem aqui toda vez que você abrir.</div>
-    <div class="mp-form">
-      <select class="fselect" id="mpCampus" aria-label="Campus"><option value="">Campus…</option>${campi.map(c=>`<option>${esc(c)}</option>`).join("")}</select>
-      <select class="fselect" id="mpPg" aria-label="PG" disabled><option value="">PG…</option></select>
-    </div>
+    <div class="mp-meta">Fica salvo só neste aparelho. Aí o horário, o próximo encontro e o registro de presença ficam a um toque.</div>
+    ${htmlSeletorPg()}
   </div>`;
-  const selC = document.getElementById("mpCampus"), selP = document.getElementById("mpPg");
+  ligarSeletorPg(box, ()=>renderMeuPg());
+}
+
+/* Seletor campus → PG, usado no Meu PG e na Presença. */
+function htmlSeletorPg(){
+  const campi = [...new Set(ATIVOS.map(p=>p.cp))].sort((a,b)=>a.localeCompare(b,"pt"));
+  return `<div class="mp-form">
+    <select class="fselect sel-campus" aria-label="Campus"><option value="">Campus…</option>${campi.map(c=>`<option>${esc(c)}</option>`).join("")}</select>
+    <select class="fselect sel-pg" aria-label="PG" disabled><option value="">PG…</option></select>
+  </div>`;
+}
+function ligarSeletorPg(raiz, aoEscolher){
+  const selC = raiz.querySelector(".sel-campus"), selP = raiz.querySelector(".sel-pg");
   selC.onchange = ()=>{
     const lista = ATIVOS.filter(p=>p.cp===selC.value).sort((a,b)=>a.n.localeCompare(b.n,"pt"));
     selP.innerHTML = `<option value="">PG…</option>` + lista.map(p=>`<option value="${PGS.indexOf(p)}">${esc(p.n)}${p.d?" · "+esc(p.d):""}</option>`).join("");
     selP.disabled = !lista.length;
   };
-  selP.onchange = ()=>{ if(selP.value!==""){ gravarMeuPg(Number(selP.value)); renderMeuPg(); } };
+  selP.onchange = ()=>{ if(selP.value!==""){ gravarMeuPg(Number(selP.value)); aoEscolher(); } };
 }
 
 /* ── Esta semana: PGs de hoje e de amanhã ── */
@@ -1242,6 +1291,159 @@ function renderSemana(){
     <div class="week-board" id="weekBoard">${colsHtml}</div>`;
   document.querySelectorAll("#weekBoard .week-chip").forEach(b=>{
     b.addEventListener("click", ()=>openPG(Number(b.dataset.i)));
+  });
+}
+
+/* ───────────────────────── Registrar presença (dentro do app) ─────────────────────────
+   Mesma planilha e mesmo Apps Script da página avulsa /presenca/. O líder não digita
+   data: a reunião é a mais recente do dia da semana do PG (setas voltam até 3 semanas).
+   O nome do líder não vai nesta versão pública; a planilha fica sem ele nas linhas novas. */
+const PRES_CHAVE = "koinonia-presenca-2026";
+const PRES_URL = "https://script.google.com/macros/s/AKfycbwY1om5PCdO32lLZr4Dio7xuvmTLGxbSDoRRdMEyQ8Yj1nIHUMicWPI5iorL4c4oic/exec";
+const PRES_REAL = PRES_URL.indexOf("https://script.google.com/")===0;
+const PRES_MAX_ATRAS = 3;
+const PR = {recuo:0, skip:false, enviando:false, feito:null, total:"", cri:"0", vis:"0", pg:null};
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+function isoData(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function nomeParaPlanilha(p){ return p.n.replace(/ · grupo \d+$/,""); }
+function prData(p){
+  const dow = NOME_DIA.indexOf(p.d);
+  const h = new Date(); h.setHours(12,0,0,0);
+  h.setDate(h.getDate() - ((h.getDay()-(dow<0?2:dow)+7)%7) - 7*PR.recuo);
+  return h;
+}
+function prSegunda(d){ const s = new Date(d.getTime()); s.setDate(s.getDate() - ((s.getDay()+6)%7)); return s; }
+function prChaveLS(p){ return "presenca:"+nomeParaPlanilha(p)+":"+isoData(prData(p)); }
+function prNum(v){ const n = parseInt(v,10); return isNaN(n) ? null : Math.max(0, Math.min(200, n)); }
+function prFrase(r){
+  if(r.sem) return "sem reunião.";
+  const a = [];
+  if(r.cri) a.push(r.cri+(r.cri===1?" criança":" crianças"));
+  if(r.vis) a.push(r.vis+(r.vis===1?" visitante":" visitantes"));
+  return r.total+(r.total===1?" pessoa":" pessoas")+(a.length?" ("+a.join(", ")+")":"")+".";
+}
+function prCarregarAnterior(p){
+  let ant = null; try{ ant = JSON.parse(lsGet(prChaveLS(p))||"null"); }catch(e){}
+  PR.total = ant && !ant.sem ? String(ant.total) : "";
+  PR.vis = ant && !ant.sem ? String(ant.vis||0) : "0";
+  PR.cri = ant && !ant.sem ? String(ant.cri||0) : "0";
+  PR.skip = !!(ant && ant.sem);
+  return ant;
+}
+
+function renderPresenca(){
+  const el = document.getElementById("sec-presenca");
+  const cab = `<div class="section-head">
+      <div class="eyebrow">Panorama · Pequenos Grupos</div>
+      <h2>Registrar presença</h2>
+      <p class="section-sub">Leva menos de um minuto: só a quantidade de pessoas, sem nomes e sem digitar data.</p>
+    </div>`;
+  const i = indiceMeuPg();
+  if(i<0 || !isAtivo(PGS[i])){
+    el.innerHTML = cab + `<div class="meupg vazio"><div class="mp-lab">Seu PG</div><div class="mp-name">Escolha o seu PG</div>
+      <div class="mp-meta">Fica salvo só neste aparelho; na próxima vez já abre direto.</div>${htmlSeletorPg()}</div>`;
+    ligarSeletorPg(el, ()=>{ renderMeuPg(); renderPresenca(); });
+    return;
+  }
+  const p = PGS[i];
+  if(PR.pg!==pgKey(p)){ PR.pg = pgKey(p); PR.recuo = 0; PR.feito = null; }
+  const ant = prCarregarAnterior(p);
+  const d = prData(p);
+  const dia = d.toLocaleDateString("pt-BR",{weekday:"long", day:"numeric", month:"long"});
+  const rot = PR.recuo===0 ? "Reunião mais recente" : PR.recuo===1 ? "Semana passada" : PR.recuo+" semanas atrás";
+  const aviso = ant ? `<div class="pr-ja">${ant.sem ? "Já registrado: sem reunião nesta semana." : `Já registrado: ${ant.total} ${ant.total===1?"pessoa":"pessoas"}. Se enviar de novo, o registro é corrigido.`}</div>` : "";
+
+  if(PR.feito){
+    el.innerHTML = cab + `<div class="pr-card pr-ok"><div class="pr-tick" aria-hidden="true">✓</div>
+      <h3>Registrado, obrigado!</h3><p>${esc(p.n)} · ${esc(PR.feito.dia)}: ${esc(prFrase(PR.feito.reg))}</p>
+      <button type="button" class="btn-g ghost pr-btn" id="prCorrigir">Corrigir este registro</button></div>`;
+    document.getElementById("prCorrigir").onclick = ()=>{ PR.feito = null; renderPresenca(); };
+    return;
+  }
+
+  const cont = (id,rotulo,ajuda,grande)=>`<div class="pr-cont ${grande?"grande":""}" id="prc-${id}">
+      <div class="pr-q">${rotulo}<small>${ajuda}</small></div>
+      <div class="pr-step"><button type="button" class="pr-s" data-d="-1" data-c="${id}" aria-label="Menos">−</button>
+        <input class="pr-n" id="pr-${id}" type="number" inputmode="numeric" min="0" max="200" value="${esc(PR[id])}" ${id==="total"?'placeholder="–"':""} aria-label="${rotulo}">
+        <button type="button" class="pr-s" data-d="1" data-c="${id}" aria-label="Mais">+</button></div></div>`;
+
+  el.innerHTML = cab + `
+    ${PRES_REAL ? "" : `<div class="pr-teste">Modo de teste: nada será gravado na planilha.</div>`}
+    <div class="pr-card"><div class="pr-lab">Seu PG</div>
+      <div class="pr-pg"><div><b>${esc(p.n)}</b><span>${esc(p.cp)}</span></div><button type="button" class="pr-link" id="prTrocar">Trocar</button></div></div>
+    <div class="pr-card"><div class="pr-lab">Reunião</div>
+      <div class="pr-quando"><button type="button" class="pr-nav" id="prAnt" aria-label="Semana anterior" ${PR.recuo>=PRES_MAX_ATRAS?"disabled":""}>‹</button>
+        <div class="pr-dia">${esc(dia.charAt(0).toUpperCase()+dia.slice(1))}<small>${rot}</small></div>
+        <button type="button" class="pr-nav" id="prProx" aria-label="Semana seguinte" ${PR.recuo<=0?"disabled":""}>›</button></div>${aviso}</div>
+    <div class="pr-card"><div class="pr-lab">Quantas pessoas</div>
+      ${cont("total","Estiveram no PG","Conte todo mundo: líderes, visitantes e crianças.",true)}
+      ${cont("cri","Dessas, crianças","Quem ainda é criança. Pode deixar 0.")}
+      ${cont("vis","Dessas, visitantes","Quem veio pela primeira vez. Pode deixar 0.")}
+      <button type="button" class="pr-skip" id="prSkip" role="checkbox" aria-checked="false"><span class="pr-box">✓</span><span>Não teve reunião nesta semana</span></button>
+      <p class="pr-err" id="prErr" role="alert" hidden></p>
+      <button type="button" class="btn-g pr-btn" id="prEnviar" disabled>Registrar presença</button></div>`;
+
+  document.getElementById("prTrocar").onclick = ()=>{ gravarMeuPg(-1); renderMeuPg(); renderPresenca(); };
+  document.getElementById("prAnt").onclick = ()=>{ if(PR.recuo<PRES_MAX_ATRAS){ PR.recuo++; renderPresenca(); } };
+  document.getElementById("prProx").onclick = ()=>{ if(PR.recuo>0){ PR.recuo--; renderPresenca(); } };
+  el.querySelectorAll(".pr-s").forEach(b=>b.onclick = ()=>{
+    const c = b.dataset.c, n = prNum(document.getElementById("pr-"+c).value) || 0;
+    document.getElementById("pr-"+c).value = Math.max(0, Math.min(200, n + Number(b.dataset.d)));
+    prPintar();
+  });
+  ["total","cri","vis"].forEach(c=>document.getElementById("pr-"+c).addEventListener("input", prPintar));
+  document.getElementById("prSkip").onclick = ()=>{ PR.skip = !PR.skip; prPintar(); };
+  document.getElementById("prEnviar").onclick = ()=>prEnviar(p);
+  prPintar();
+}
+
+function prValores(){
+  return { total:prNum(document.getElementById("pr-total").value), vis:prNum(document.getElementById("pr-vis").value)||0, cri:prNum(document.getElementById("pr-cri").value)||0 };
+}
+function prPintar(){
+  const skip = PR.skip, v = prValores();
+  document.getElementById("prSkip").setAttribute("aria-checked", skip?"true":"false");
+  ["total","cri","vis"].forEach(c=>document.getElementById("prc-"+c).classList.toggle("off", skip));
+  let erro = "";
+  if(!skip && v.total!==null && v.vis>v.total) erro = "Os visitantes não podem ser mais que o total de pessoas.";
+  if(!skip && v.total!==null && v.cri>v.total) erro = "As crianças não podem ser mais que o total de pessoas.";
+  const e = document.getElementById("prErr"); e.hidden = !erro; e.textContent = erro;
+  const b = document.getElementById("prEnviar");
+  b.disabled = !!erro || !(skip || v.total!==null) || PR.enviando;
+  b.textContent = PR.enviando ? "Enviando…" : skip ? "Registrar: sem reunião" : "Registrar presença";
+}
+function prChamar(params){
+  return new Promise((resolve,reject)=>{
+    const cb = "presenca_"+Date.now().toString(36);
+    const sc = document.createElement("script");
+    const t = setTimeout(()=>{ fim(); reject(new Error("demorou")); }, 20000);
+    function fim(){ clearTimeout(t); delete window[cb]; sc.remove(); }
+    window[cb] = r=>{ fim(); resolve(r); };
+    sc.onerror = ()=>{ fim(); reject(new Error("rede")); };
+    sc.src = PRES_URL+"?"+Object.keys(params).map(k=>encodeURIComponent(k)+"="+encodeURIComponent(params[k])).join("&")+"&callback="+cb;
+    document.head.appendChild(sc);
+  });
+}
+function prEnviar(p){
+  if(PR.enviando) return;
+  const v = prValores(), d = prData(p), skip = PR.skip;
+  const reg = {total: skip?0:v.total, vis: skip?0:v.vis, cri: skip?0:v.cri, sem: skip};
+  PR.enviando = true; prPintar();
+  const params = {chave:PRES_CHAVE, pg:nomeParaPlanilha(p), lider:"", data:isoData(d), semana:isoData(prSegunda(d)),
+    total:reg.total, visitantes:reg.vis, criancas:reg.cri, reuniao: skip?"Não":"Sim"};
+  const envio = PRES_REAL ? prChamar(params) : new Promise(r=>setTimeout(()=>r({ok:true}), 400));
+  envio.then(r=>{
+    PR.enviando = false;
+    if(!r || !r.ok){ const e = document.getElementById("prErr"); e.hidden = false; e.textContent = (r&&r.erro)||"Não deu para gravar. Tente de novo."; prPintar(); return; }
+    lsSet(prChaveLS(p), JSON.stringify(reg));
+    PR.feito = {reg, dia: d.toLocaleDateString("pt-BR",{weekday:"long", day:"numeric", month:"long"})};
+    renderPresenca();
+  }).catch(()=>{
+    PR.enviando = false;
+    const e = document.getElementById("prErr"); e.hidden = false;
+    e.textContent = "Sem conexão com a planilha. Confira a internet e toque em Registrar de novo.";
+    prPintar();
   });
 }
 
@@ -1875,6 +2077,7 @@ function renderManual(){
 /* ───────────────────────── Boot ───────────────────────── */
 document.getElementById("sections").innerHTML = `
   <div class="section" id="sec-geral"></div>
+  <div class="section" id="sec-presenca"></div>
   <div class="section" id="sec-semana"></div>
   <div class="section" id="sec-ativos"></div>
   <div class="section" id="sec-nao-ativos"></div>
