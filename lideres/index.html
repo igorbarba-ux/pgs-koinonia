@@ -539,7 +539,81 @@
   .og-foot .chip{background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:5px 12px;}
   .og-note{margin-top:22px;}
 </style>
+<style>
+  /* ---- Primeiro lote de melhorias: celular, Meu PG, semana, destaques ---- */
+  .tabbar{display:none;}
+  .meupg{background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:14px; box-shadow:var(--shadow); padding:16px 18px; margin-top:22px;}
+  .meupg .mp-lab{font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent-ink); font-weight:700;}
+  .meupg .mp-name{font-family:"Spectral",Georgia,serif; font-size:21px; font-weight:600; margin-top:3px; line-height:1.25;}
+  .meupg .mp-meta{font-size:12.5px; color:var(--ink-muted); margin-top:3px; max-width:60ch;}
+  .meupg .mp-next{display:flex; flex-direction:column; margin-top:12px; padding:10px 12px; background:var(--accent-soft); border-radius:10px;}
+  .meupg .mp-next span{font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--accent-ink);}
+  .meupg .mp-next b{font-size:16px; color:var(--ink);}
+  .meupg .mp-acoes{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;}
+  .meupg button.btn-g{all:unset; cursor:pointer; box-sizing:border-box; display:inline-flex; align-items:center; font-size:12.5px; font-weight:600; padding:9px 14px; border-radius:8px; background:var(--accent); color:#fff; min-height:38px;}
+  .meupg button.btn-g.ghost{background:var(--surface); color:var(--accent-ink); border:1px solid var(--border);}
+  .meupg .mp-form{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;}
+  .meupg .mp-form .fselect{flex:1 1 180px; min-height:42px; font-size:14px;}
+  .sem-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; margin-top:10px;}
+  .sem-bloco{background:var(--surface); border:1px solid var(--border); border-radius:12px; box-shadow:var(--shadow); padding:12px;}
+  .sem-head{display:flex; align-items:center; gap:8px; margin-bottom:10px; font-size:12.5px; color:var(--ink-muted);}
+  .sem-head b{font-size:14px; color:var(--ink);}
+  .sem-head .pill{margin-left:auto; font-family:"IBM Plex Mono"; font-size:11px; background:var(--surface-2); border-radius:20px; padding:1px 8px;}
+  .sem-chips{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:7px;}
+  .sem-mais{all:unset; cursor:pointer; display:block; margin-top:9px; font-size:12px; font-weight:600; color:var(--accent-ink);}
+  .atalhos{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin-top:10px;}
+  .atalho{all:unset; cursor:pointer; box-sizing:border-box; display:flex; flex-direction:column; gap:3px; background:var(--surface); border:1px solid var(--border); border-radius:12px; box-shadow:var(--shadow); padding:13px 15px; min-height:44px;}
+  .atalho:hover{border-color:var(--accent);}
+  .atalho:focus-visible, .tab:focus-visible, .mais-item:focus-visible, .lp-item:focus-visible, .sem-mais:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .atalho svg{color:var(--accent-ink); margin-bottom:3px;}
+  .atalho b{font-size:13.5px;}
+  .atalho span{font-size:11.5px; color:var(--ink-muted); line-height:1.45;}
+  .mais-lista{display:flex; flex-direction:column; gap:8px;}
+  .mais-item{all:unset; cursor:pointer; box-sizing:border-box; display:flex; align-items:center; gap:12px; padding:14px 16px; min-height:48px; border:1px solid var(--border); border-radius:12px; background:var(--bg); font-size:14.5px; font-weight:500; color:var(--ink);}
+  .mais-item:hover{border-color:var(--accent);}
+  .mais-item svg{color:var(--accent-ink);}
 
+  .linha-pg{background:var(--surface); border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow); padding:14px 16px 6px; margin:18px 0 22px;}
+  .linha-pg .lp-top{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;}
+  .linha-pg .lp-top b{font-family:"Spectral",Georgia,serif; font-size:16px; color:var(--accent-ink);}
+  .linha-pg .lp-top span{font-size:11.5px; color:var(--ink-faint);}
+  .lp-trilho{position:relative; display:flex; gap:10px; overflow-x:auto; padding:22px 2px 14px; scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch;}
+  .lp-linha{position:absolute; left:0; right:0; top:27px; height:2px; background:var(--border); min-width:100%; width:max-content;}
+  .lp-item{all:unset; cursor:pointer; box-sizing:border-box; position:relative; flex:none; width:204px; scroll-snap-align:start; padding:16px 12px 10px; border:1px solid var(--border); border-radius:10px; background:var(--bg); display:flex; flex-direction:column; gap:3px;}
+  .lp-item:hover{border-color:var(--accent);}
+  .lp-item .lp-dot{position:absolute; top:-5px; left:14px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--accent);}
+  .lp-item.prox{background:var(--accent-soft); border-color:var(--accent);}
+  .lp-item.prox .lp-dot{background:var(--accent); box-shadow:0 0 0 4px var(--accent-soft);}
+  .lp-item .lp-data{font-family:"IBM Plex Mono"; font-size:11px; color:var(--ink-faint);}
+  .lp-item.prox .lp-data{color:var(--accent-ink); font-weight:600;}
+  .lp-item .lp-nome{font-size:13px; font-weight:600; color:var(--ink); line-height:1.3;}
+  .lp-item .tl-badge{align-self:flex-start; margin-top:3px;}
+  .cel .ev.dest{font-weight:700; box-shadow:0 0 0 1px var(--c) inset;}
+
+  @media (max-width: 860px){
+    .sidebar{flex-wrap:wrap; overflow:visible; padding:10px 14px; gap:8px 12px; position:sticky;}
+    .brand .mark{width:38px; height:38px;}
+    .brand .brand-txt h1{font-size:17px;}
+    .side-search{display:block; flex:1 1 150px; margin:0;}
+    .side-search input{min-height:40px; font-size:14px;}
+    .side-results button{padding:12px 12px; font-size:14px;}
+    #nav{display:none;}
+    .tabbar{display:flex; position:fixed; left:0; right:0; bottom:0; z-index:35; background:var(--surface); border-top:1px solid var(--border); padding:4px 4px calc(4px + env(safe-area-inset-bottom, 0px)); box-shadow:0 -6px 20px rgba(0,0,0,.06);}
+    .tab{all:unset; cursor:pointer; box-sizing:border-box; flex:1; min-height:52px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:10.5px; color:var(--ink-muted); border-radius:10px;}
+    .tab svg{width:20px; height:20px; color:var(--ink-faint);}
+    .tab.active{color:var(--accent-ink); font-weight:700; background:var(--accent-soft);}
+    .tab.active svg{color:var(--accent-ink);}
+    main{padding:18px 14px calc(88px + env(safe-area-inset-bottom, 0px));}
+    .section-head h2{font-size:23px;}
+    .week-col{width:78vw; max-width:300px;}
+    .week-board{scroll-snap-type:x mandatory;}
+    .week-col{scroll-snap-align:start;}
+    .meupg .mp-name{font-size:19px;}
+    .drawer{width:100%;}
+    .drawer-close{width:40px; height:40px;}
+    .eb-btn{min-height:40px;}
+  }
+</style>
 <div class="shell">
   <aside class="sidebar">
     <div class="brand">
@@ -560,11 +634,12 @@
     <div class="sidebar-foot">
       <div class="sync-state"><span class="dot"></span><span>dados sincronizados</span></div>
       Versão sem dados de líderes, co-líderes, anfitriões, contatos ou endereços.<br>
-      Última atualização: 27/11/2026
+      Última atualização: 22/12/2026
     </div>
   </aside>
   <main><div id="sections"></div></main>
 </div>
+<nav class="tabbar" id="tabbar" aria-label="Navegação principal"></nav>
 
 <div class="drawer-overlay" id="drawerOverlay"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
@@ -585,7 +660,7 @@
    DADOS PÚBLICOS — sem líderes, co-líderes, anfitriões, contatos ou endereços
    ═══════════════════════════════════════════════════════════════ */
 const PGS = [{"n":"PG - Adolescentes","cp":"Peniel","m":8,"s":"ativo","d":"Terça","h":"20:00","f":"14 a 25","mi":"ID (Adolescentes)","o":""},{"n":"PG - Kids","cp":"Peniel","m":9,"s":"ativo","d":"Terça","h":"20:00","f":"10 a 13","mi":"Kids","o":""},{"n":"PG - Âncora 17 e 18","cp":"Campus Norte","m":20,"s":"ativo","d":"Terça","h":"20:00","f":"30-59","mi":"30+ (Jovens Adultos)","o":""},{"n":"10 e 11","cp":"Campus Norte","m":10,"s":"ativo","d":"Terça","h":"20:00","f":"10 e 11","mi":"Kids","o":""},{"n":"12 e 13","cp":"Campus Norte","m":10,"s":"ativo","d":"Terça","h":"20:00","f":"12 e 13","mi":"ID (Adolescentes)","o":""},{"n":"PG AZULADOS (12 e 13)","cp":"Campus Norte","m":10,"s":"ativo","d":"Terça","h":"20:00","f":"12 e 13","mi":"ID (Adolescentes)","o":""},{"n":"PG CRENTES DO FAROESTE (14 e 15)","cp":"Campus Norte","m":10,"s":"ativo","d":"Terça","h":"20:00","f":"14 e 15","mi":"ID (Adolescentes)","o":""},{"n":"PG RAIZES (14 e 15)","cp":"Campus Norte","m":10,"s":"ativo","d":"Terça","h":"20:00","f":"14 e 15","mi":"ID (Adolescentes)","o":""},{"n":"PG OS ÚLTIMOS SERÃO OS PRIMEIROS (14 e 15)","cp":"Campus Norte","m":10,"s":"ativo","d":"Terça","h":"20:00","f":"14 e 15","mi":"ID (Adolescentes)","o":""},{"n":"PG EMUNAH (15 e 17)","cp":"Campus Norte","m":10,"s":"ativo","d":"Terça","h":"20:00","f":"15 e 17","mi":"ID (Adolescentes)","o":""},{"n":"PG RAIZES (16 e 15)","cp":"Campus Norte","m":15,"s":"ativo","d":"Terça","h":"20:00","f":"16 e 15","mi":"ID (Adolescentes)","o":""},{"n":"PG Acordes menores","cp":"Campus Norte","m":18,"s":"ativo","d":"Quarta","h":"19:30","f":"30 a 40","mi":"30+ (Jovens Adultos)","o":""},{"n":"PG Adolas","cp":"Mangueiral","m":5,"s":"ativo","d":"Terça","h":"20:00","f":"14-17","mi":"ID (Adolescentes)","o":""},{"n":"Adolescentes","cp":"Areal","m":10,"s":"ativo","d":"Terça","h":"20:00","f":"14-17","mi":"ID (Adolescentes)","o":""},{"n":"Altas horas/universitários","cp":"Campus Norte","m":7,"s":"ativo","d":"Quinta","h":"21:40","f":"22 A 25 ANOS","mi":"KJ (Jovens)","o":""},{"n":"Amigos de Deus","cp":"Campus Sul","m":14,"s":"ativo","d":"Quarta","h":"20:00","f":"30-59","mi":"30+ (Jovens Adultos)","o":""},{"n":"Bella Vita","cp":"Campus Norte","m":10,"s":"ativo","d":"Terça","h":"20:30","f":"40 a 60 (Casais (8 adultos. 2 crianças. bem frequentes)","mi":"Casais","o":""},{"n":"Bereia","cp":"Cidade Ocidental","m":20,"s":"não-ativo","d":"Segunda","h":"20:00","f":"20-35","mi":"KJ (Jovens)","o":"Não ativo"},{"n":"Betel","cp":"Campus Norte","m":15,"s":"ativo","d":"Terça","h":"20:00","f":"30-59 (Misto)","mi":"30+ (Jovens Adultos)","o":""},{"n":"Boas Novas","cp":"Campus Norte","m":12,"s":"ativo","d":"Terça","h":"20:30","f":"40 a 65 (Casais)","mi":"Casais","o":""},{"n":"Bola de Fogo","cp":"Guará","m":0,"s":"não-ativo","d":"Quarta","h":"20:00","f":"30-59","mi":"30+ (Jovens Adultos)","o":"Não ativo"},{"n":"Casais 12 Sul (até cinco anos de casados) - 30 anos +","cp":"Campus Norte","m":10,"s":"ativo","d":"Quarta","h":"20:00","f":"30+ (recem casados)","mi":"Casais","o":""},{"n":"Casais Presença Viva (até cinco anos de casados) - até 30 anos de idade","cp":"Campus Norte","m":10,"s":"ativo","d":"Quarta","h":"20:00","f":"25 a 30 (Recém casados até 30 anos)","mi":"Casais","o":""},{"n":"Caverna de Adulão","cp":"Campus Norte","m":15,"s":"ativo","d":"Terça","h":"20:30","f":"30-59 (misto)","mi":"30+ (Jovens Adultos)","o":""},{"n":"PG Ceilândia","cp":"Ceilândia","m":15,"s":"ativo","d":"Quarta","h":"","f":"30-59 (Misto)","mi":"30+ (Jovens Adultos)","o":""},{"n":"Chama que vem","cp":"Guará","m":0,"s":"não-ativo","d":"Sexta","h":"20:00","f":"30-59","mi":"30+ (Jovens Adultos)","o":"Não ativo"},{"n":"Chama","cp":"Campus Norte","m":22,"s":"ativo","d":"Terça","h":"20:00","f":"21 A 24 ANOS","mi":"KJ (Jovens)","o":""},{"n":"Conectados na Fé","cp":"Campus Norte","m":12,"s":"ativo","d":"Terça","h":"20:00","f":"30 a 60 (Misto)","mi":"30+ (Jovens Adultos)","o":""},{"n":"PG Cuida de Mim","cp":"Campus Norte","m":14,"s":"ativo","d":"Terça","h":"20:00","f":"50 (A maioria casais. 1 casal de namorados. 1 pessoa solteira.)","mi":"Casais","o":""},{"n":"PG DOS NERDS (14 e 15)","cp":"Campus Norte","m":10,"s":"ativo","d":"Terça","h":"20:00","f":"14 e 15","mi":"ID (Adolescentes)","o":""},{"n":"Dikaios","cp":"Campus Norte","m":12,"s":"ativo","d":"Terça","h":"20:00","f":"25 A 30 ANOS","mi":"KJ (Jovens)","o":""},{"n":"Eu Amo o Meu PG","cp":"Campus Norte","m":0,"s":"não-ativo","d":"Terça","h":"20:00","f":"","mi":"A classificar","o":"Não ativo"},{"n":"Experts (60+)","cp":"Campus Sul","m":20,"s":"ativo","d":"Quarta","h":"15:30","f":"60 +","mi":"Experts (60+)","o":""},{"n":"Fênix","cp":"Campus Sul","m":10,"s":"ativo","d":"Terça","h":"20:00","f":"30-59","mi":"30+ (Jovens Adultos)","o":""},{"n":"Fire","cp":"Campus Norte","m":0,"s":"não-ativo","d":"Quarta","h":"20:30","f":"30 A 40 (CASAIS. inativo no momento pois os casais tiveram filhos e estao no resguardo)","mi":"Casais","o":"Não ativos"},{"n":"PG Gilmara","cp":"Areal","m":8,"s":"ativo","d":"Terça","h":"20:00","f":"18+","mi":"KJ (Jovens)","o":""},{"n":"Grãos","cp":"Campus Norte","m":15,"s":"ativo","d":"Terça","h":"20:00","f":"25 A 29 ANOS","mi":"KJ (Jovens)","o":""},{"n":"PG JOY","cp":"Campus Norte","m":11,"s":"ativo","d":"Quarta","h":"20:00","f":"40 (A maioria casais porém tem uma pessoa divorciada e uma pessoa solteira)","mi":"Casais","o":""},{"n":"PG Jardim Botânico","cp":"Mangueiral","m":8,"s":"ativo","d":"Sexta","h":"20:00","f":"50+","mi":"A classificar","o":""},{"n":"Jardim Brasil","cp":"Campus Norte","m":0,"s":"não-ativo","d":"Quarta","h":"19:30","f":"","mi":"A classificar","o":"Não ativo"},{"n":"Jovens","cp":"Areal","m":9,"s":"ativo","d":"Terça","h":"20:00","f":"18+","mi":"KJ (Jovens)","o":""},{"n":"PG Jovens","cp":"Mangueiral","m":15,"s":"ativo","d":"Sexta","h":"20:00","f":"18-29","mi":"KJ (Jovens)","o":""},{"n":"Jovens 35 sul","cp":"Campus Sul","m":8,"s":"ativo","d":"Quarta","h":"20:00","f":"18 a 28","mi":"KJ (Jovens)","o":""},{"n":"Jovens Casados","cp":"Campus Norte","m":16,"s":"ativo","d":"Terça","h":"20:00","f":"35 (Casais. média 35 anos)","mi":"Casais","o":""},{"n":"Kid+","cp":"Campus Norte","m":16,"s":"ativo","d":"Sexta","h":"19:30","f":"30-59 (Obs.: principalmente para pais com crianças pequenas, menores de 3 anos. (16 adultos + crianças (tem mais crianças que adultos)","mi":"Casais","o":""},{"n":"Kitut","cp":"Campus Norte","m":10,"s":"ativo","d":"Terça","h":"20:00","f":"30 A 45 ANOS","mi":"30+ (Jovens Adultos)","o":""},{"n":"PG Lucena Roriz","cp":"Campus Norte","m":0,"s":"não-ativo","d":"Terça","h":"20:00","f":"","mi":"A classificar","o":"Não ativo"},{"n":"PG Luciano","cp":"Areal","m":9,"s":"ativo","d":"Terça","h":"20:00","f":"18+","mi":"KJ (Jovens)","o":""},{"n":"Manhattan","cp":"Campus Norte","m":8,"s":"ativo","d":"Terça","h":"20:00","f":"30-59 (Casais com filhos)","mi":"Casais","o":""},{"n":"Mansões Águas Claras","cp":"Campus Norte","m":20,"s":"ativo","d":"Terça","h":"20:00","f":"30 a 60 (Misto)","mi":"30+ (Jovens Adultos)","o":""},{"n":"PG NEXUS","cp":"Campus Norte","m":11,"s":"ativo","d":"Terça","h":"20:00","f":"30 a 45 (Misto)","mi":"30+ (Jovens Adultos)","o":""},{"n":"Nosso PG","cp":"Campus Norte","m":12,"s":"ativo","d":"Terça","h":"20:00","f":"30 A 45 ANOS","mi":"30+ (Jovens Adultos)","o":""},{"n":"Novos membros","cp":"Areal","m":12,"s":"ativo","d":"Terça","h":"20:00","f":"20+","mi":"KJ (Jovens)","o":""},{"n":"Orquídeas","cp":"Campus Norte","m":8,"s":"ativo","d":"Segunda","h":"20:00","f":"50 a 82 anos. (solteiras, viúvas, divorciadas.)","mi":"Mulheres","o":""},{"n":"Pais de Adolas 14 e 15 anos","cp":"Campus Norte","m":7,"s":"ativo","d":"Terça","h":"20:00","f":"30-59","mi":"Casais","o":""},{"n":"Pais de Adolas 15+","cp":"Campus Norte","m":14,"s":"ativo","d":"Terça","h":"20:00","f":"30-59","mi":"Casais","o":""},{"n":"Pais de Adolas até 13 anos","cp":"Campus Norte","m":10,"s":"ativo","d":"Terça","h":"20:00","f":"30-59","mi":"Casais","o":""},{"n":"Pais e Filhos (30+)","cp":"Campus Sul","m":13,"s":"ativo","d":"Terça","h":"20:00","f":"30 a 50 (Misto - Pais e Filhos)","mi":"Casais","o":""},{"n":"PG Peniel - Adulto","cp":"Peniel","m":9,"s":"ativo","d":"Terça","h":"20:00","f":"30 a 59","mi":"30+ (Jovens Adultos)","o":""},{"n":"Península","cp":"Campus Norte","m":13,"s":"ativo","d":"Quarta","h":"20:30","f":"30 a 55 (Misto)","mi":"30+ (Jovens Adultos)","o":""},{"n":"Pequenos Adultos","cp":"Campus Sul","m":10,"s":"ativo","d":"Segunda","h":"20:00","f":"16-22","mi":"ID (Adolescentes)","o":""},{"n":"Peregrinos 1","cp":"Campus Norte","m":12,"s":"ativo","d":"Terça","h":"20:00","f":"17 a 20 anos","mi":"KJ (Jovens)","o":""},{"n":"Peregrinos 3","cp":"Campus Norte","m":12,"s":"ativo","d":"Terça","h":"20:00","f":"19 a 22 anos","mi":"KJ (Jovens)","o":""},{"n":"Piazza di Itália","cp":"Campus Norte","m":10,"s":"ativo","d":"Sexta","h":"20:00","f":"40 + (A maioria casados. 3 participantes não são casados)","mi":"Casais","o":""},{"n":"PG Queribim","cp":"Areal","m":12,"s":"ativo","d":"Terça","h":"20:00","f":"18+","mi":"KJ (Jovens)","o":""},{"n":"Reconect (solteiros, viúvos, divorciados e casais em segundo casamento 45+)","cp":"Campus Norte","m":0,"s":"não-ativo","d":"Terça","h":"20:00","f":"observação casais em segundo casamento solteiros e divorciados e viúvos","mi":"Casais","o":"Não ativo"},{"n":"PG Renovação (casais com filhos entre 5 e 12 anos)","cp":"Campus Norte","m":35,"s":"ativo","d":"Sexta","h":"20:00","f":"30-59 (Casais com crianças entre 5 e 12 anos (18 adultos e 17 crianças)","mi":"Casais","o":""},{"n":"Renovo (casais com filhos pequenos)","cp":"Campus Norte","m":22,"s":"ativo","d":"Sexta","h":"20:00","f":"30-59 (Casais com crianças pequenas (12 adultos. 10 crianças)","mi":"Casais","o":""},{"n":"PG Ronaldo","cp":"Areal","m":11,"s":"ativo","d":"Terça","h":"20:00","f":"18+","mi":"KJ (Jovens)","o":""},{"n":"Sagres","cp":"Campus Norte","m":14,"s":"não-ativo","d":"Terça","h":"20:00","f":"40 a 50 (Casais.)","mi":"Casais","o":"Inativo"},{"n":"Sal e Luz","cp":"Campus Norte","m":11,"s":"ativo","d":"Terça","h":"20:00","f":"50+","mi":"A classificar","o":""},{"n":"Samambaia","cp":"Samambaia","m":14,"s":"ativo","d":"Quarta","h":"20:00","f":"30 a 50 (Misto)","mi":"30+ (Jovens Adultos)","o":""},{"n":"San Marino Arniqueiras","cp":"Campus Norte","m":12,"s":"ativo","d":"Terça","h":"20:00","f":"40 + (média de idade)","mi":"30+ (Jovens Adultos)","o":""},{"n":"Send","cp":"Campus Norte","m":7,"s":"ativo","d":"Sábado","h":"18:00","f":"18 A 22 ANOS","mi":"KJ (Jovens)","o":""},{"n":"Silas e Cláudia","cp":"Mangueiral","m":15,"s":"ativo","d":"Terça","h":"20:00","f":"30+","mi":"30+ (Jovens Adultos)","o":""},{"n":"Somos 1","cp":"Campus Norte","m":13,"s":"ativo","d":"Terça","h":"20:00","f":"52 (média de idade)","mi":"A classificar","o":""},{"n":"PG São Sebastião","cp":"Mangueiral","m":8,"s":"ativo","d":"Quarta","h":"20:00","f":"40+","mi":"30+ (Jovens Adultos)","o":""},{"n":"PG Thalles","cp":"Areal","m":15,"s":"ativo","d":"Terça","h":"20:00","f":"18+","mi":"KJ (Jovens)","o":""},{"n":"Peregrinos 2","cp":"Campus Norte","m":10,"s":"ativo","d":"Terça","h":"20:00","f":"17 A 20 ANOS","mi":"KJ (Jovens)","o":""},{"n":"UltraMegaBlaster🔝dasGalaxias","cp":"Campus Norte","m":0,"s":"não-ativo","d":"Quarta","h":"20:30","f":"Misto","mi":"A classificar","o":"Não ativo"},{"n":"VIPS","cp":"Campus Norte","m":14,"s":"ativo","d":"Sábado","h":"18:00","f":"23 A 30 ANOS","mi":"KJ (Jovens)","o":""},{"n":"PG VISÃO (14 e 15)","cp":"Campus Norte","m":10,"s":"ativo","d":"Terça","h":"20:00","f":"14 e 15","mi":"ID (Adolescentes)","o":""},{"n":"Vencedores (40+)","cp":"Campus Norte","m":10,"s":"ativo","d":"Terça","h":"20:00","f":"45 (a maioria casados)","mi":"Casais","o":""},{"n":"PG da Koinonia","cp":"Campus Norte","m":13,"s":"ativo","d":"Terça","h":"20:00","f":"30 a 38 (Misto)","mi":"30+ (Jovens Adultos)","o":""},{"n":"PG de Sábado","cp":"Campus Norte","m":10,"s":"ativo","d":"Sábado","h":"17:00","f":"30 A 40 ANOS","mi":"30+ (Jovens Adultos)","o":""},{"n":"PG novo","cp":"Guará","m":10,"s":"ativo","d":"Terça","h":"20:00","f":"30-59","mi":"30+ (Jovens Adultos)","o":""},{"n":"PG sábado","cp":"Campus Norte","m":14,"s":"ativo","d":"Sábado","h":"18:00","f":"","mi":"A classificar","o":""},{"n":"Íntimos","cp":"Campus Norte","m":10,"s":"ativo","d":"Sábado","h":"18:00","f":"18 A 22 ANOS","mi":"KJ (Jovens)","o":""}];
-const HOJE = new Date("2026-11-27T12:00:00");
+const HOJE = new Date(Math.max(new Date("2026-12-22T12:00:00"), new Date()));  // data do build, ou hoje se o app foi aberto depois
 const DIA_ORDER = ["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
 
 function esc(s){
@@ -761,6 +836,49 @@ const PROX_GERAL = [
   })),
 ].sort((a,b)=>a.dt-b.dt).find(e=>e.dt>=HOJE) || null;
 
+/* ── Destaques para os PGs ───────────────────────────────────────────────
+   A linha do topo do Calendário e o banner da Visão Geral mostram só o que
+   mexe com o PG: tudo que é do tipo "pg" em 2027 + os itens listados aqui.
+   Para mudar o que é destaque, edite estas duas listas. */
+const DEST_2026 = ["PGzão","Finalização dos estudos","Confraternização de encerramento","Confraternização de líderes de PGs"];
+const DEST_2027_EXTRA = ["Campanha de oração e jejum","10 dias de oração","Koinonia na Cidade"];
+function ehDestaque(e){ return !e.risc && (e.t==="pg" || DEST_2027_EXTRA.includes(e.ev)); }
+const DESTAQUES = [
+  ...EVENTOS.filter(e=>DEST_2026.includes(e.nome)).map(e=>({ dt:new Date(e.iso+"T12:00:00"), nome:e.nome, quando:e.quando+" de 2026", ano:2026 })),
+  ...CAL2027.filter(ehDestaque).map(e=>({
+    dt: new Date(2027, e.m-1, e.d||1, 12),
+    nome: e.ev, ano:2027, mes:e.m-1,
+    quando: e.d ? (e.ate ? `${e.d} a ${e.ate} de ${MESES27[e.m-1]}` : `${e.d} de ${MESES27[e.m-1]}`) + " de 2027"
+                : `${MESES27[e.m-1]} de 2027 · data a confirmar`,
+  })),
+].sort((a,b)=>a.dt-b.dt);
+const PROX_DEST = DESTAQUES.find(e=>e.dt>=HOJE) || null;
+
+/* ── Meu PG (fica só neste aparelho; sem login, nada vai para servidor) ── */
+const NOME_DIA = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+const MEUPG_KEY = "episkopos.meuPg";
+const PRESENCA_URL = "";   // quando a página de presença estiver publicada, cole o link aqui
+let meuPgMem = "";
+function pgKey(p){ return p.cp+"|"+p.n; }
+function indiceMeuPg(){
+  let k = meuPgMem;
+  try{ k = localStorage.getItem(MEUPG_KEY) || meuPgMem; }catch(e){}
+  return k ? PGS.findIndex(p=>pgKey(p)===k) : -1;
+}
+function gravarMeuPg(i){
+  meuPgMem = i>=0 ? pgKey(PGS[i]) : "";
+  try{ if(i>=0) localStorage.setItem(MEUPG_KEY, meuPgMem); else localStorage.removeItem(MEUPG_KEY); }catch(e){}
+}
+function proximoEncontro(p){
+  const idx = NOME_DIA.indexOf(p.d);
+  if(idx<0) return null;
+  const hoje = new Date(); const falta = (idx - hoje.getDay() + 7) % 7;
+  const dt = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()+falta);
+  const dm = `${String(dt.getDate()).padStart(2,"0")}/${String(dt.getMonth()+1).padStart(2,"0")}`;
+  const quando = falta===0 ? "hoje" : falta===1 ? "amanhã" : `${p.d.toLowerCase()}, ${dm}`;
+  return quando + (p.h ? ` às ${p.h}` : "");
+}
+
 const MANUAL = [
   {
     n:1, t:"Embarque: boas-vindas e como usar", eyebrow:"Embarque",
@@ -881,8 +999,46 @@ function renderNav(active){
     ).join("");
   nav.querySelectorAll("[data-nav]").forEach(btn=>btn.addEventListener("click", ()=>showSection(btn.dataset.nav)));
 }
+const TABS = [
+  {id:"geral", label:"Início", icon:"overview"},
+  {id:"semana", label:"Semana", icon:"week"},
+  {id:"calendario", label:"Calendário", icon:"cal"},
+  {id:"manual", label:"Manual", icon:"book"}
+];
+const MAIS = [
+  {id:"ativos", label:"PGs Ativos", icon:"check"},
+  {id:"nao-ativos", label:"PGs Não Ativos", icon:"x"},
+  {id:"campus", label:"Por Campus", icon:"map"},
+  {id:"organograma", label:"Organograma", icon:"org"},
+  {id:"treinamento", label:"Treinamentos", icon:"grad"}
+];
+function renderTabbar(active){
+  const emMais = MAIS.some(m=>m.id===active);
+  document.getElementById("tabbar").innerHTML = TABS.map(t=>
+    `<button type="button" class="tab ${t.id===active?'active':''}" data-tab="${t.id}" ${t.id===active?'aria-current="page"':''}>${ICONS[t.icon]}<span>${esc(t.label)}</span></button>`
+  ).join("") + `<button type="button" class="tab ${emMais?'active':''}" id="tabMais" aria-haspopup="dialog"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg><span>Mais</span></button>`;
+  document.querySelectorAll("#tabbar [data-tab]").forEach(b=>b.addEventListener("click", ()=>showSection(b.dataset.tab)));
+  document.getElementById("tabMais").addEventListener("click", abrirMais);
+}
+function abrirMais(){
+  lastFocus = document.activeElement;
+  document.getElementById("drawerTitle").textContent = "Mais seções";
+  document.getElementById("drawerMeta").innerHTML = "";
+  document.getElementById("drawerBody").innerHTML = `<div class="mais-lista">` + MAIS.map(m=>
+    `<button type="button" class="mais-item" data-go="${m.id}">${ICONS[m.icon]}<span>${esc(m.label)}</span></button>`).join("") + `</div>`;
+  document.querySelectorAll("#drawerBody [data-go]").forEach(b=>b.addEventListener("click", ()=>{ closePG(); showSection(b.dataset.go); }));
+  abrirDrawer();
+}
+function abrirDrawer(){
+  const d = document.getElementById("drawer");
+  d.classList.add("open"); d.setAttribute("aria-hidden","false");
+  document.getElementById("drawerOverlay").classList.add("open");
+  document.getElementById("drawerClose").focus();
+}
 function showSection(id){
   renderNav(id);
+  renderTabbar(id);
+  window.scrollTo({top:0, behavior: REDUCED_MOTION?"auto":"smooth"});
   document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active", s.id==="sec-"+id));
   document.querySelector("main").scrollTo?.({top:0, behavior: REDUCED_MOTION?"auto":"smooth"});
 }
@@ -895,11 +1051,11 @@ function renderQuickSearch(){
     const q = input.value.trim().toLowerCase();
     if(q.length<2){ results.classList.remove("show"); results.innerHTML=""; return; }
     const matches = PGS.filter(p => (p.n+' '+p.cp).toLowerCase().includes(q)).slice(0,9);
-    results.innerHTML = matches.length ? matches.map(p=>`<button data-campus="${esc(p.cp)}">${esc(p.n)}<span class="r-sub">${esc(p.cp)} · ${isAtivo(p)?'ativo':'não-ativo'}</span></button>`).join("")
+    results.innerHTML = matches.length ? matches.map(p=>`<button data-i="${PGS.indexOf(p)}">${esc(p.n)}<span class="r-sub">${esc(p.cp)} · ${isAtivo(p)?'ativo':'não-ativo'}</span></button>`).join("")
       : '<div class="no-res">Nenhum PG encontrado.</div>';
     results.classList.add("show");
-    results.querySelectorAll("button[data-campus]").forEach(b=>b.addEventListener("click", ()=>{
-      showSection("campus"); renderCampusTable(b.dataset.campus); results.classList.remove("show"); input.value="";
+    results.querySelectorAll("button[data-i]").forEach(b=>b.addEventListener("click", ()=>{
+      results.classList.remove("show"); input.value=""; openPG(Number(b.dataset.i));
     }));
   });
   document.addEventListener("click", e=>{ if(!e.target.closest(".side-search")) results.classList.remove("show"); });
@@ -948,15 +1104,27 @@ function renderGeral(){
       <h2>Visão Geral</h2>
     </div>
 
-    ${PROX_GERAL ? `<div class="event-banner">
+    <div id="meuPgBox"></div>
+
+    ${(PROX_DEST||PROX_GERAL) ? `<div class="event-banner">
       <div class="eb-icon">${ICONS.cal}</div>
       <div class="eb-txt">
-        <div class="eb-lab">Próximo evento</div>
-        <div class="eb-name">${esc(PROX_GERAL.nome)}</div>
-        <div class="eb-when">${esc(PROX_GERAL.quando)}</div>
+        <div class="eb-lab">${PROX_DEST?"Próximo evento dos PGs":"Próximo evento"}</div>
+        <div class="eb-name">${esc((PROX_DEST||PROX_GERAL).nome)}</div>
+        <div class="eb-when">${esc((PROX_DEST||PROX_GERAL).quando)}</div>
       </div>
       <button type="button" class="eb-btn" id="btnVerCalendario">Ver calendário →</button>
     </div>` : ""}
+
+    <div id="semanaBox"></div>
+
+    <h3 class="block-title">Atalhos</h3>
+    <div class="atalhos">
+      <button type="button" class="atalho" data-go="manual">${ICONS.book}<b>Manual dos PGs</b><span>Como conduzir, cuidar e multiplicar</span></button>
+      <button type="button" class="atalho" data-go="treinamento">${ICONS.grad}<b>Treinamentos</b><span>Check-in, mandamentos e trilha de formação</span></button>
+      <button type="button" class="atalho" data-go="calendario">${ICONS.cal}<b>Calendário</b><span>Todos os eventos, com os dos PGs em destaque</span></button>
+      <button type="button" class="atalho" data-go="semana">${ICONS.week}<b>Agenda da semana</b><span>Todos os PGs por dia e horário</span></button>
+    </div>
 
     <div class="hero-grid">
       ${renderDonut()}
@@ -978,6 +1146,69 @@ function renderGeral(){
     </div>`;
   runCountUps(document.getElementById("sec-geral"));
   document.getElementById("btnVerCalendario")?.addEventListener("click", ()=>showSection("calendario"));
+  document.querySelectorAll("#sec-geral [data-go]").forEach(b=>b.addEventListener("click", ()=>showSection(b.dataset.go)));
+  renderMeuPg();
+  renderSemanaBox();
+}
+
+/* ── Meu PG ── */
+function renderMeuPg(){
+  const box = document.getElementById("meuPgBox");
+  if(!box) return;
+  const i = indiceMeuPg();
+  if(i>=0){
+    const p = PGS[i], prox = proximoEncontro(p);
+    box.innerHTML = `<div class="meupg">
+      <div class="mp-lab">Meu PG</div>
+      <div class="mp-name">${esc(p.n)}</div>
+      <div class="mp-meta">${esc(p.cp)}${p.f?" · "+esc(p.f):""}${p.m?` · ${p.m} membros`:""}</div>
+      ${prox && isAtivo(p) ? `<div class="mp-next"><span>Próximo encontro</span><b>${esc(prox)}</b></div>` : ""}
+      <div class="mp-acoes">
+        <button type="button" class="btn-g" id="mpDetalhes">Ver detalhes</button>
+        ${PRESENCA_URL ? `<a class="btn-g ghost" href="${esc(PRESENCA_URL)}" target="_blank" rel="noopener">Registrar presença ↗</a>` : ""}
+        <button type="button" class="btn-g ghost" id="mpTrocar">Trocar</button>
+      </div>
+    </div>`;
+    document.getElementById("mpDetalhes").onclick = ()=>openPG(i);
+    document.getElementById("mpTrocar").onclick = ()=>{ gravarMeuPg(-1); renderMeuPg(); };
+    return;
+  }
+  const campi = [...new Set(ATIVOS.map(p=>p.cp))].sort((a,b)=>a.localeCompare(b,"pt"));
+  box.innerHTML = `<div class="meupg vazio">
+    <div class="mp-lab">Meu PG</div>
+    <div class="mp-name">Escolha o seu PG</div>
+    <div class="mp-meta">Fica salvo só neste aparelho. Aí o horário e o próximo encontro aparecem aqui toda vez que você abrir.</div>
+    <div class="mp-form">
+      <select class="fselect" id="mpCampus" aria-label="Campus"><option value="">Campus…</option>${campi.map(c=>`<option>${esc(c)}</option>`).join("")}</select>
+      <select class="fselect" id="mpPg" aria-label="PG" disabled><option value="">PG…</option></select>
+    </div>
+  </div>`;
+  const selC = document.getElementById("mpCampus"), selP = document.getElementById("mpPg");
+  selC.onchange = ()=>{
+    const lista = ATIVOS.filter(p=>p.cp===selC.value).sort((a,b)=>a.n.localeCompare(b.n,"pt"));
+    selP.innerHTML = `<option value="">PG…</option>` + lista.map(p=>`<option value="${PGS.indexOf(p)}">${esc(p.n)}${p.d?" · "+esc(p.d):""}</option>`).join("");
+    selP.disabled = !lista.length;
+  };
+  selP.onchange = ()=>{ if(selP.value!==""){ gravarMeuPg(Number(selP.value)); renderMeuPg(); } };
+}
+
+/* ── Esta semana: PGs de hoje e de amanhã ── */
+function renderSemanaBox(){
+  const box = document.getElementById("semanaBox");
+  if(!box) return;
+  const hoje = new Date(), amanha = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()+1);
+  const bloco = (rotulo, dt)=>{
+    const nome = NOME_DIA[dt.getDay()];
+    const lista = ATIVOS.filter(p=>p.d===nome).sort((a,b)=>timeKey(a.h)-timeKey(b.h) || a.n.localeCompare(b.n,"pt"));
+    const chips = lista.slice(0,6).map(p=>`<button type="button" class="week-chip" data-i="${PGS.indexOf(p)}"><span class="time">${esc(p.h)||"—"}</span><span class="pgname">${esc(p.n)}</span><span class="meta"><span class="camp">${esc(p.cp)}</span></span></button>`).join("");
+    return `<div class="sem-bloco">
+      <div class="sem-head"><b>${rotulo}</b><span>${esc(nome.toLowerCase())}</span><span class="pill">${lista.length} PG${lista.length===1?"":"s"}</span></div>
+      ${lista.length ? `<div class="sem-chips">${chips}</div>${lista.length>6?`<button type="button" class="sem-mais" data-go="semana">+ ${lista.length-6} na agenda da semana →</button>`:""}` : `<div class="week-empty">Nenhum PG neste dia</div>`}
+    </div>`;
+  };
+  box.innerHTML = `<h3 class="block-title">Esta semana</h3><div class="sem-grid">${bloco("Hoje", hoje)}${bloco("Amanhã", amanha)}</div>`;
+  box.querySelectorAll(".week-chip").forEach(b=>b.addEventListener("click", ()=>openPG(Number(b.dataset.i))));
+  box.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click", ()=>showSection(b.dataset.go)));
 }
 
 /* ───────────────────────── Agenda da Semana ───────────────────────── */
@@ -1027,16 +1258,16 @@ function openPG(i){
   const encontro = [p.d, p.h].filter(Boolean).join(" · ");
   document.getElementById("drawerBody").innerHTML = `
     ${campo("Encontro", encontro ? esc(encontro) : "")}
+    ${isAtivo(p) && proximoEncontro(p) ? campo("Próximo", esc(proximoEncontro(p))) : ""}
     ${campo("Campus", p.cp ? esc(p.cp) : "")}
     ${campo("Faixa etária", p.f ? esc(p.f) : "")}
     ${campo("Ministério", p.mi && p.mi!=='A classificar' ? esc(p.mi) : "")}
     ${campo("Membros", p.m ? `<span class="mono">${p.m}</span>` : "")}
     ${p.o ? campo("Observações", esc(p.o)) : ""}
+    ${isAtivo(p) ? `<button type="button" class="btn-g" id="btnMeuPg" style="margin-top:16px">${indiceMeuPg()===i ? "✓ Este é o meu PG" : "Este é o meu PG"}</button>` : ""}
     <p style="font-size:12.5px;color:var(--ink-faint);margin:18px 0 0;">Esta versão não mostra líderes, contatos nem endereços. Para participar deste PG, fale com a Central dos PGs.</p>`;
-  const d = document.getElementById("drawer");
-  d.classList.add("open"); d.setAttribute("aria-hidden","false");
-  document.getElementById("drawerOverlay").classList.add("open");
-  document.getElementById("drawerClose").focus();
+  document.getElementById("btnMeuPg")?.addEventListener("click", ()=>{ gravarMeuPg(i); renderMeuPg(); closePG(); });
+  abrirDrawer();
 }
 function closePG(){
   const d = document.getElementById("drawer");
@@ -1291,7 +1522,8 @@ function pintarGrade(){
       ${evs.map(e=>{
         const tp = TIPO_CAL[e.t]||TIPO_CAL.data;
         const faixa = e.ate ? (dia===e.d?"ini":dia===e.ate?"fim":"meio") : "";
-        return `<span class="ev ${faixa}" style="--c:${tp.cor}" title="${esc(e.ev)}${e.obs?" — "+esc(e.obs):""}">${esc(e.ev)}</span>`;
+        const dest = ehDestaque(e);
+        return `<span class="ev ${faixa}${dest?" dest":""}" style="--c:${tp.cor}" title="${esc(e.ev)}${e.obs?" — "+esc(e.obs):""}">${dest?"★ ":""}${esc(e.ev)}</span>`;
       }).join("")}
     </div>`);
   }
@@ -1302,7 +1534,7 @@ function pintarGrade(){
       <button type="button" class="nav-m" id="mPrev" aria-label="Mês anterior" ${mes===0?"disabled":""}>‹</button>
       <b>${esc(MESES27[mes][0].toUpperCase()+MESES27[mes].slice(1))} de ${GRADE_ANO}</b>
       <button type="button" class="nav-m" id="mNext" aria-label="Próximo mês" ${mes===11?"disabled":""}>›</button>
-      <span class="cont">${CAL2027.filter(e=>e.m===mes+1 && !e.risc).length} eventos</span>
+      <span class="cont">${(n=>`${n} ${n===1?"evento":"eventos"}`)(CAL2027.filter(e=>e.m===mes+1 && !e.risc).length)}</span>
     </div>
     <div class="grade-dias">${DIAS_SEM.map(d=>`<span>${d}</span>`).join("")}</div>
     <div class="grade-cels">${celulas.join("")}</div>
@@ -1340,17 +1572,30 @@ function abrirDiaCalendario(mes, dia){
     const tp = TIPO_CAL[e.t]||TIPO_CAL.data;
     const periodo = e.ate ? `${e.d} a ${e.ate} de ${MESES27[mes]}` : `${e.d} de ${MESES27[mes]}`;
     return `<article class="dp-ev" style="--c:${tp.cor}">
-      <span class="dp-cat" style="color:${tp.cor}">${esc(tp.lbl)}</span>
+      <span class="dp-cat" style="color:${tp.cor}">${esc(tp.lbl)}${ehDestaque(e)?" · ★ destaque para os PGs":""}</span>
       <h4>${esc(e.ev)}</h4>
       <div class="dp-per mono">${esc(periodo)}${e.ate?` · ${e.ate-e.d+1} dias`:""}</div>
       ${e.obs?`<p class="dp-obs">${esc(e.obs)}</p>`:""}
     </article>`;
   }).join("") + `<a class="btn-g" style="margin-top:6px" href="${linkDia}" target="_blank" rel="noopener">Abrir este dia no Google Agenda ↗</a>`;
 
-  const d = document.getElementById("drawer");
-  d.classList.add("open"); d.setAttribute("aria-hidden","false");
-  document.getElementById("drawerOverlay").classList.add("open");
-  document.getElementById("drawerClose").focus();
+  abrirDrawer();
+}
+
+/* Linha dos destaques: o que mais importa para os PGs, do próximo para frente. */
+function linhaDestaques(){
+  const futuros = DESTAQUES.filter(e=>e.dt>=HOJE);
+  if(!futuros.length) return "";
+  return `<div class="linha-pg">
+    <div class="lp-top"><b>★ Para os PGs</b><span>O que mais importa para o seu grupo · deslize →</span></div>
+    <div class="lp-trilho" id="lpTrilho"><div class="lp-linha"></div>
+      ${futuros.map((e,k)=>`<button type="button" class="lp-item ${k===0?"prox":""}" ${e.ano===2027?`data-mes="${e.mes}"`:""}>
+        <span class="lp-dot"></span>
+        <span class="lp-data">${esc(e.quando)}</span>
+        <span class="lp-nome">${esc(e.nome)}</span>
+        ${k===0?'<span class="tl-badge next">Próximo</span>':""}
+      </button>`).join("")}
+    </div></div>`;
 }
 
 function renderCalendario(){
@@ -1372,7 +1617,7 @@ function renderCalendario(){
 
   const legenda = `<div class="legenda-cal">` + Object.values(TIPO_CAL).map(v=>
     `<span class="k"><span class="box" style="--c:${v.cor}"></span> ${esc(v.lbl)}</span>`
-  ).join("") + `</div>`;
+  ).join("") + `<span class="k"><b style="color:var(--accent-ink)">★</b> Destaque para os PGs</span></div>`;
 
   document.getElementById("sec-calendario").innerHTML = `
     <div class="section-head">
@@ -1389,8 +1634,10 @@ function renderCalendario(){
       </div>
     </div>
 
-    <h3 class="block-title" style="margin-top:0">2027 mês a mês</h3>
-    <p class="block-sub">Os mesmos eventos que estão na agenda oficial. Toque num dia com marcação para ver o que acontece nele.</p>
+    ${linhaDestaques()}
+
+    <h3 class="block-title">2027 mês a mês</h3>
+    <p class="block-sub">Todos os eventos da agenda oficial; os marcados com ★ são os que mais importam para os PGs. Toque num dia para ver o que acontece nele.</p>
     ${legenda}
     <div class="grade" id="grade"></div>
     <p class="note">O ano foi deduzido das datas móveis anotadas no quadro da coordenação: Carnaval 5–10/02, Páscoa 26–28/03, Dia das Mães 09/05 e Dia dos Pais 08/08 só coincidem em 2027.</p>
@@ -1410,6 +1657,10 @@ function renderCalendario(){
     </div>`;
 
   pintarGrade();
+  document.querySelectorAll("#lpTrilho [data-mes]").forEach(b=>b.addEventListener("click", ()=>{
+    gradeMes = Number(b.dataset.mes); pintarGrade();
+    document.getElementById("grade").scrollIntoView({behavior: REDUCED_MOTION?"auto":"smooth", block:"start"});
+  }));
 }
 
 /* ───────────────────────── Treinamentos ───────────────────────── */
