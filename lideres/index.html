@@ -1,6 +1,7 @@
 <title>Episkopos · PGs Koinonia</title>
 <link rel="manifest" href="manifest-episkopos.json">
 <meta name="theme-color" content="#AD1E2E">
+<meta name="build" content="20261222143953">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Episkopos">
@@ -857,7 +858,7 @@ const PROX_DEST = DESTAQUES.find(e=>e.dt>=HOJE) || null;
 /* ── Meu PG (fica só neste aparelho; sem login, nada vai para servidor) ── */
 const NOME_DIA = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
 const MEUPG_KEY = "episkopos.meuPg";
-const PRESENCA_URL = "";   // quando a página de presença estiver publicada, cole o link aqui
+const PRESENCA_URL = "https://igorbarba-ux.github.io/pgs-koinonia/presenca/";
 let meuPgMem = "";
 function pgKey(p){ return p.cp+"|"+p.n; }
 function indiceMeuPg(){
@@ -1893,6 +1894,29 @@ renderTreinamento();
 renderManual();
 renderQuickSearch();
 showSection("geral");
+
+/* ── Atualização automática ──────────────────────────────────────────────
+   O GitHub Pages deixa a página em cache por ~10 min e o app instalado guarda
+   a própria cópia. Ao abrir (e ao voltar para o app) comparamos o carimbo de
+   versão desta cópia com o do servidor; se mudou, recarregamos numa URL nova
+   (?v=carimbo) que fura o cache. Só tenta uma vez por carimbo, sem laço. */
+(function(){
+  const meu = document.querySelector('meta[name="build"]')?.content;
+  if(!meu || meu.startsWith("__") || location.protocol==="file:") return;
+  async function checar(){
+    try{
+      const r = await fetch(location.pathname+"?c="+Date.now(), {cache:"no-store"});
+      const m = /<meta name="build" content="([^"]+)"/.exec(await r.text());
+      const novo = m && m[1];
+      if(!novo || novo===meu) return;
+      if(sessionStorage.getItem("episkopos.recarregou")===novo) return;
+      sessionStorage.setItem("episkopos.recarregou", novo);
+      location.replace(location.pathname+"?v="+encodeURIComponent(novo));
+    }catch(e){}
+  }
+  checar();
+  document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible") checar(); });
+})();
 
 </script>
 
