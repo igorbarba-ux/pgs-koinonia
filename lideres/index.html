@@ -3,7 +3,7 @@
 <title>Episkopos · PGs Koinonia</title>
 <link rel="manifest" href="manifest-episkopos.json">
 <meta name="theme-color" content="#AD1E2E">
-<meta name="build" content="20261222150632">
+<meta name="build" content="20261222152439">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Episkopos">
@@ -557,6 +557,19 @@
   .meupg button.btn-g.ghost{background:var(--surface); color:var(--accent-ink); border:1px solid var(--border);}
   .meupg .mp-form{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;}
   .meupg .mp-form .fselect{flex:1 1 180px; min-height:42px; font-size:14px;}
+  .mp-lembrete{all:unset; cursor:pointer; box-sizing:border-box; display:flex; flex-direction:column; gap:1px; width:100%; margin-top:12px; padding:11px 13px; border-radius:10px; background:var(--warn-soft); border:1px solid var(--warn-pure);}
+  .mp-lembrete b{font-size:14px; color:var(--warn);}
+  .mp-lembrete span{font-size:12.5px; color:var(--ink-muted);}
+  .mp-lembrete:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .tab.pendente, .nav-btn.pendente{position:relative;}
+  .tab.pendente::after{content:""; position:absolute; top:6px; left:calc(50% + 6px); width:9px; height:9px; border-radius:50%; background:var(--bad-pure); border:2px solid var(--surface);}
+  .nav-btn.pendente .lbl::after{content:" •"; color:var(--bad-pure); font-weight:700;}
+  .avisos{margin-top:22px; display:flex; flex-direction:column; gap:10px;}
+  .avisos .av-lab{font-size:11px; letter-spacing:.07em; text-transform:uppercase; font-weight:700; color:var(--warn);}
+  .aviso{background:var(--warn-soft); border:1px solid var(--warn-pure); border-left:4px solid var(--warn-pure); border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:7px; align-items:flex-start;}
+  .aviso h3{font-size:17px; font-weight:600;}
+  .aviso p{margin:0; font-size:13.5px; color:var(--ink); line-height:1.6; max-width:62ch;}
+  .aviso small{font-size:11.5px; color:var(--ink-muted);}
   .sem-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; margin-top:10px;}
   .sem-bloco{background:var(--surface); border:1px solid var(--border); border-radius:12px; box-shadow:var(--shadow); padding:12px;}
   .sem-head{display:flex; align-items:center; gap:8px; margin-bottom:10px; font-size:12.5px; color:var(--ink-muted);}
@@ -748,6 +761,8 @@ const ICONS = {
   info:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
   wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.4 5.1L2 22l5-1.3c1.4.8 3.1 1.2 4.9 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.1c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3C4.1 15 3.7 13.5 3.7 12c0-4.6 3.7-8.3 8.3-8.3s8.3 3.7 8.3 8.3-3.7 8.3-8.3 8.3zm4.5-6.2c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.7-.3-1.5-.8-2.1-1.5-.5-.5-.9-1.1-1-1.3-.1-.2 0-.4.1-.5.1-.1.2-.3.4-.4.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 2 3 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3z"/></svg>'
 };
+
+const AVISOS = [];   // vem de scripts/assets/avisos_episkopos.txt
 
 const EVENTOS = [
   {iso:"2026-08-25", quando:"25 de agosto", nome:"Treinamento para supervisores", escopo:"Geral"},
@@ -1039,6 +1054,7 @@ function renderNav(active){
       : `<button class="nav-btn ${n.id===active?'active':''}" data-nav="${n.id}">${ICONS[n.icon]}<span class="lbl">${esc(n.label)}</span>${n.pill!=null?`<span class="pill">${n.pill}</span>`:''}</button>`
     ).join("");
   nav.querySelectorAll("[data-nav]").forEach(btn=>btn.addEventListener("click", ()=>showSection(btn.dataset.nav)));
+  marcarAbaPresenca();
 }
 const TABS = [
   {id:"geral", label:"Início", icon:"overview"},
@@ -1060,6 +1076,7 @@ function renderTabbar(active){
     `<button type="button" class="tab ${t.id===active?'active':''}" data-tab="${t.id}" ${t.id===active?'aria-current="page"':''}>${ICONS[t.icon]}<span>${esc(t.label)}</span></button>`
   ).join("") + `<button type="button" class="tab ${emMais?'active':''}" id="tabMais" aria-haspopup="dialog"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg><span>Mais</span></button>`;
   document.querySelectorAll("#tabbar [data-tab]").forEach(b=>b.addEventListener("click", ()=>showSection(b.dataset.tab)));
+  marcarAbaPresenca();
   document.getElementById("tabMais").addEventListener("click", abrirMais);
 }
 function abrirMais(){
@@ -1093,8 +1110,8 @@ function renderQuickSearch(){
   input.addEventListener("input", ()=>{
     const q = input.value.trim().toLowerCase();
     if(q.length<2){ results.classList.remove("show"); results.innerHTML=""; return; }
-    const matches = PGS.filter(p => (p.n+' '+p.cp).toLowerCase().includes(q)).slice(0,9);
-    results.innerHTML = matches.length ? matches.map(p=>`<button data-i="${PGS.indexOf(p)}">${esc(p.n)}<span class="r-sub">${esc(p.cp)} · ${isAtivo(p)?'ativo':'não-ativo'}</span></button>`).join("")
+    const matches = PGS.filter(p => (p.n+' '+p.cp+' '+(p.d||'')).toLowerCase().includes(q)).slice(0,9);
+    results.innerHTML = matches.length ? matches.map(p=>`<button data-i="${PGS.indexOf(p)}">${esc(p.n)}<span class="r-sub">${esc(p.cp)} · ${isAtivo(p)?esc([p.d,p.h].filter(Boolean).join(" ")||"ativo"):'não-ativo'}</span></button>`).join("")
       : '<div class="no-res">Nenhum PG encontrado.</div>';
     results.classList.add("show");
     results.querySelectorAll("button[data-i]").forEach(b=>b.addEventListener("click", ()=>{
@@ -1147,6 +1164,7 @@ function renderGeral(){
       <h2>Visão Geral</h2>
     </div>
 
+    <div id="avisosBox"></div>
     <div id="meuPgBox"></div>
 
     ${(PROX_DEST||PROX_GERAL) ? `<div class="event-banner">
@@ -1190,8 +1208,25 @@ function renderGeral(){
   runCountUps(document.getElementById("sec-geral"));
   document.getElementById("btnVerCalendario")?.addEventListener("click", ()=>showSection("calendario"));
   document.querySelectorAll("#sec-geral [data-go]").forEach(b=>b.addEventListener("click", ()=>showSection(b.dataset.go)));
+  renderAvisos();
   renderMeuPg();
   renderSemanaBox();
+}
+
+/* ── Mural de avisos (texto em scripts/assets/avisos_episkopos.txt; expiram sozinhos) ── */
+function renderAvisos(){
+  const box = document.getElementById("avisosBox");
+  if(!box) return;
+  const hoje = isoData(new Date());
+  const vivos = AVISOS.filter(a=>!a.ate || a.ate>=hoje);
+  box.innerHTML = vivos.length ? `<div class="avisos" role="region" aria-label="Avisos da coordenação">
+    <div class="av-lab">Avisos da coordenação</div>
+    ${vivos.map(a=>`<article class="aviso">
+      <h3>${esc(a.titulo)}</h3>
+      ${a.texto?`<p>${esc(a.texto).replace(/\n/g,"<br>")}</p>`:""}
+      ${a.link?`<a class="btn-g ghost" href="${esc(a.link)}" target="_blank" rel="noopener">Abrir ↗</a>`:""}
+      ${a.ate?`<small>Até ${a.ate.split("-").reverse().join("/")}</small>`:""}
+    </article>`).join("")}</div>` : "";
 }
 
 /* ── Meu PG ── */
@@ -1205,6 +1240,7 @@ function renderMeuPg(){
       <div class="mp-lab">Meu PG</div>
       <div class="mp-name">${esc(p.n)}</div>
       <div class="mp-meta">${esc(p.cp)}${p.f?" · "+esc(p.f):""}${p.m?` · ${p.m} membros`:""}</div>
+      ${(()=>{ const pend = presencaPendente(p); return pend ? `<button type="button" class="mp-lembrete" id="mpLembrete"><b>Falta registrar a presença</b><span>${esc(pend.charAt(0).toUpperCase()+pend.slice(1))} · toque para registrar</span></button>` : ""; })()}
       ${prox && isAtivo(p) ? `<div class="mp-next"><span>Próximo encontro</span><b>${esc(prox)}</b></div>` : ""}
       <div class="mp-acoes">
         <button type="button" class="btn-g" id="mpDetalhes">Ver detalhes</button>
@@ -1214,6 +1250,7 @@ function renderMeuPg(){
     </div>`;
     document.getElementById("mpDetalhes").onclick = ()=>openPG(i);
     document.getElementById("mpPresenca")?.addEventListener("click", ()=>showSection("presenca"));
+    document.getElementById("mpLembrete")?.addEventListener("click", ()=>showSection("presenca"));
     document.getElementById("mpTrocar").onclick = ()=>{ gravarMeuPg(-1); renderMeuPg(); };
     return;
   }
@@ -1309,11 +1346,30 @@ function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; 
 function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 function isoData(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function nomeParaPlanilha(p){ return p.n.replace(/ · grupo \d+$/,""); }
-function prData(p){
+function prData(p, recuo=PR.recuo){
   const dow = NOME_DIA.indexOf(p.d);
   const h = new Date(); h.setHours(12,0,0,0);
-  h.setDate(h.getDate() - ((h.getDay()-(dow<0?2:dow)+7)%7) - 7*PR.recuo);
+  h.setDate(h.getDate() - ((h.getDay()-(dow<0?2:dow)+7)%7) - 7*recuo);
   return h;
+}
+/* Lembrete: a reunião mais recente já aconteceu e este aparelho não tem registro dela?
+   (O registro fica no aparelho; se o líder registrou em outro, o lembrete ainda aparece.) */
+function presencaPendente(p){
+  if(!p || !isAtivo(p)) return null;
+  const d = prData(p, 0), agora = new Date();
+  if(isoData(d)===isoData(agora)){
+    const ini = p.h ? timeKey(p.h) : 20*60;
+    if(agora.getHours()*60+agora.getMinutes() < ini+90) return null;   // a reunião de hoje ainda não acabou
+  }
+  if(lsGet("presenca:"+nomeParaPlanilha(p)+":"+isoData(d))) return null;
+  const txt = d.toLocaleDateString("pt-BR",{weekday:"long", day:"numeric", month:"numeric"});
+  return txt;
+}
+function marcarAbaPresenca(){
+  const i = indiceMeuPg();
+  const pend = i>=0 ? presencaPendente(PGS[i]) : null;
+  document.querySelectorAll('#tabbar [data-tab="presenca"]').forEach(b=>b.classList.toggle("pendente", !!pend));
+  document.querySelectorAll('#nav [data-nav="presenca"]').forEach(b=>b.classList.toggle("pendente", !!pend));
 }
 function prSegunda(d){ const s = new Date(d.getTime()); s.setDate(s.getDate() - ((s.getDay()+6)%7)); return s; }
 function prChaveLS(p){ return "presenca:"+nomeParaPlanilha(p)+":"+isoData(prData(p)); }
@@ -1440,6 +1496,7 @@ function prEnviar(p){
     if(!r || !r.ok){ const e = document.getElementById("prErr"); e.hidden = false; e.textContent = (r&&r.erro)||"Não deu para gravar. Tente de novo."; prPintar(); return; }
     lsSet(prChaveLS(p), JSON.stringify(reg));
     PR.feito = {reg, dia: d.toLocaleDateString("pt-BR",{weekday:"long", day:"numeric", month:"long"})};
+    renderMeuPg(); marcarAbaPresenca();
     renderPresenca();
   }).catch(()=>{
     PR.enviando = false;
